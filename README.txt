@@ -1,0 +1,1 @@
+Add ananya.jpg and music.mp3 in this folder. Then open index.html

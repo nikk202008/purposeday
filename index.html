@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ananya 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+color:#fff
+}
+.slide{
+position:absolute;inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+animation:fadeIn 1s ease forwards
+}
+.slide.active{display:flex}
+button{
+margin-top:25px;
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+transition:transform .3s
+}
+button:hover{transform:scale(1.05)}
+img{
+width:220px;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 15px 30px rgba(0,0,0,.3)
+}
+#musicToggle{
+position:fixed;
+bottom:20px;
+right:20px;
+background:rgba(255,255,255,.3);
+padding:12px;
+border-radius:50%;
+cursor:pointer;
+font-size:20px
+}
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.95)}
+to{opacity:1;transform:scale(1)}
+}
+.heart{
+position:absolute;
+bottom:-30px;
+font-size:22px;
+animation:floatUp 6s linear infinite
+}
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1}
+to{transform:translateY(-800px);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+<div id="musicToggle">🎵</div>
+
+<div class="slide active" id="slide1">
+<h1>Hey 💖</h1>
+<p>Someone made something special just for you…</p>
+<button onclick="nextSlide(2)">Tap for a Surprise 💝</button>
+</div>
+
+<div class="slide" id="slide2">
+<h2>Ananya — My Love 💖 Cutie</h2>
+<img src="ananya.jpg" alt="Ananya">
+<p id="typingText"></p>
+<button onclick="nextSlide(3)">Keep going 🌸</button>
+</div>
+
+<div class="slide" id="slide3">
+<h2>Every little thing about you…</h2>
+<p>makes my world softer, warmer, and happier. You are home.</p>
+<button onclick="nextSlide(4)">One last thing 💗</button>
+</div>
+
+<div class="slide" id="slide4">
+<h1>💖 Surprise 💖</h1>
+<p>No matter where life takes us, my heart chooses you.</p>
+<h2>I Love You 🌷</h2>
+</div>
+
+<script>
+function nextSlide(n){
+document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+document.getElementById('slide'+n).classList.add('active');
+if(n===2)startTyping()
+}
+
+const message="Your smile makes my heart feel safe, warm, and silly. You are my favorite feeling.";
+let i=0;
+function startTyping(){
+const t=document.getElementById("typingText");
+t.innerHTML="";i=0;
+(function type(){
+if(i<message.length){
+t.innerHTML+=message.charAt(i++);
+setTimeout(type,45)
+}})()
+}
+
+function createHeart(){
+const h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.innerHTML="💖";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000)
+}
+setInterval(createHeart,500);
+
+const music=document.getElementById("bgMusic");
+document.getElementById("musicToggle").onclick=()=>{
+music.paused?music.play():music.pause()
+}
+</script>
+</body>
+</html>
